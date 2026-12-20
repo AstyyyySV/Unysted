@@ -1,0 +1,19 @@
+{
+	"format": 1,
+	"id": "mlemception.fakecall",
+	"name": "Fake Call",
+	"description": "A button next to voice channels that makes you look like you're in the call without joining it.",
+	"author": "mlemception",
+	"version": "1.0.1",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}

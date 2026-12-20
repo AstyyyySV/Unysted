@@ -1,0 +1,19 @@
+{
+	"format": 1,
+	"id": "mlemception.localpranktools",
+	"name": "Local Prank Tools",
+	"description": "Local-only prank previews: show a fake DM-style toast without sending anything to Discord.",
+	"author": "mlemception",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"format": 1,
+	"id": "mlemception.voiceeffectspreview",
+	"name": "Voice Effects Preview",
+	"description": "Local-only voice effect mockups for UI demos; does not access or modify microphone audio.",
+	"author": "mlemception",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": { "version": ">=1 <2" },
+		"discord": { "version": "*" }
+	},
+	"dist": { "script": "index.js" }
+}

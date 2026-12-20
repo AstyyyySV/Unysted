@@ -1,0 +1,19 @@
+{
+	"format": 1,
+	"id": "mlemception.quickdelete",
+	"name": "Quick Delete",
+	"description": "A button on the chat bar that deletes your last message instantly, even if it's still sending.",
+	"author": "mlemception",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}

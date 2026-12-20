@@ -1,0 +1,71 @@
+name: Publish Valenced plugin repository
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build plugins
+        run: |
+          set -euo pipefail
+          for PLUGIN_DIR in plugins/*; do
+            [ -f "${PLUGIN_DIR}/manifest.json" ] || continue
+            PLUGIN_NAME="$(basename "${PLUGIN_DIR}")"
+            bun run build "${PLUGIN_NAME}" || echo "::warning::${PLUGIN_NAME} failed to build, skipping it"
+          done
+
+      - name: Package plugin and generate repository index
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public/pool
+          for PLUGIN_DIR in plugins/*; do
+            [ -f "${PLUGIN_DIR}/manifest.json" ] || continue
+            [ -f "${PLUGIN_DIR}/build/js/index.js" ] || continue
+            PLUGIN_ID="$(node -p "require('./${PLUGIN_DIR}/manifest.json').id")"
+            VERSION="$(node -p "require('./${PLUGIN_DIR}/manifest.json').version")"
+            rm -rf package && mkdir package
+            cp "${PLUGIN_DIR}/manifest.json" package/manifest.json
+            cp "${PLUGIN_DIR}/build/js/index.js" package/index.js
+            (cd package && zip -q -9 "../public/pool/${PLUGIN_ID}@${VERSION}.zip" manifest.json index.js)
+          done
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          BASE_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO_NAME}"
+          bun run generate-index -- --dist public/pool --base-url "${BASE_URL}/pool" --out public/index.json
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
