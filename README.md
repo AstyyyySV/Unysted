@@ -88,6 +88,12 @@ lets you pick robot, echo, chipmunk or radio labels for a local UI preview. it d
 
 shows a configurable fake notification as a local toast. it does not create messages, DMs, mentions or push notifications.
 
+## local preview collection
+
+the repository also includes local-only demo plugins for confetti, dramatic alerts, party mode, ghost mode, achievements, level-ups, quests, rare drops, trophies, rainbow names, pixelate/glitch/matrix/retro effects, dice and coin flips, polls, countdowns, typing indicators, read receipts, presence, stream/camera/mute/deafen states, server boosts and moderator alerts. they only show a local preview toast and do not send messages or change Discord state.
+
+There are currently 52 plugin manifests in this repository.
+
 ## Publishing this repository on GitHub Pages
 
 All JavaScript plugins with a successful build are packaged by the GitHub Actions workflow at `.github/workflows/publish-pages.yml`. Push this repository to a GitHub repository whose default branch is `main`, then set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The workflow builds the plugins, creates versioned ZIPs under `pool/`, generates `index.json`, and deploys both to Pages. Add `https://<your-github-username>.github.io/<repository-name>/index.json` in Valenced under **Settings → Valenced → Plugins → repository settings**.

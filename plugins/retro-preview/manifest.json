@@ -1,0 +1,19 @@
+{
+	"format": 1,
+	"id": "mlemception.retropreview",
+	"name": "Retro Preview",
+	"description": "Shows a local retro effect preview. Local-only demo; does not send messages or change Discord state.",
+	"author": "mlemception",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
